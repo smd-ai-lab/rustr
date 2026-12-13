@@ -3,7 +3,8 @@
 RustR is a Git with CICD features freely inspired by Gitlab
 
 1. Serves web ui: rustr ui
-2. Holds all features: 
+2. Serves api: rustr serve
+3. other features: 
 
 ```bash
 # examples of commands:
