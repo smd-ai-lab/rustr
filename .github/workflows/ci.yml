@@ -52,3 +52,28 @@ jobs:
       # rustr needs git 2.32 or later: the tests fail with a clear message if the runner is older.
       - run: git --version
       - run: cargo test --workspace --locked
+
+  docker:
+    # Builds the image and runs it. No push: publishing belongs to the release workflow.
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: docker build -t rustr:ci .
+      - name: Smoke test
+        run: |
+          docker run --rm rustr:ci version
+          docker run -d --name rustr -p 127.0.0.1:8080:8080 rustr:ci
+          for i in $(seq 1 20); do
+            curl -fsS http://localhost:8080/api/user && break
+            sleep 1
+          done
+          curl -fsS http://localhost:8080/api/user
+          docker exec rustr rustr user add smetairie
+          docker exec rustr rustr user list
+          # STOPSIGNAL SIGINT: the server must stop on `docker stop` with exit code 0.
+          docker stop rustr
+          test "$(docker inspect rustr --format '{{.State.ExitCode}}')" = 0
+      - name: Server log
+        if: failure()
+        run: docker logs rustr

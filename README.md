@@ -54,6 +54,25 @@ Benchmark (not part of `cargo test`), results are kept in `bench/baseline.txt`:
 cargo test --release -p rustr --test baseline -- --ignored --nocapture
 ```
 
+## Docker
+
+The image holds the `rustr` binary and a recent `git`. Data lives in the volume `/data`.
+
+```bash
+docker build -t rustr .
+
+# Publish on localhost only: there is no authentication.
+docker run -d --name rustr -p 127.0.0.1:8080:8080 -v rustr-data:/data rustr
+
+# the CLI runs inside the container, as the same user as the server
+docker exec rustr rustr user add smetairie
+docker exec rustr rustr repository add test --owner smetairie
+
+git clone http://localhost:8080/smetairie/test.git
+```
+
+Update: `docker build` or pull the new image, `docker rm -f rustr`, then `docker run` again with the same volume.
+
 ## Specification Overview
 
 see `SPECS.md` files
