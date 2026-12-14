@@ -1,7 +1,12 @@
 # Actions are pinned to commit SHAs. Dependabot opens the pull request that moves the pin.
+# The Rust and Debian base images of the Dockerfile are updated the same way.
 version: 2
 updates:
   - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+  - package-ecosystem: docker
     directory: /
     schedule:
       interval: weekly

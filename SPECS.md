@@ -96,6 +96,14 @@ Git server.
 - Authentication: none in v0.0.0. The server binds to `127.0.0.1` by default and refuses to bind elsewhere unless `--listen` is given explicitly. Tokens come in the next version.
 - Without auth, any local process or web page can call `DELETE /api/repository/{id}`. Two cheap guards: reject a `Host` header that is not the bind address or `localhost` (DNS rebinding), and require `Content-Type: application/json` on API writes (cross-site form posts).
 
+### 3. Container image
+
+**Implements:** a `Dockerfile` that builds `rustr` and runs it with a recent `git`.
+- Multi-stage build. Runtime image: Debian slim with the system `git`, same Debian release as the build stage.
+- Runs as one non-root user. The data directory is the volume `/data` (`RUSTR_DATA_DIR`).
+- The server listens on `0.0.0.0:8080` inside the container. There is no authentication: publish the port on localhost only, or put an authenticating reverse proxy in front.
+- `STOPSIGNAL SIGINT`, because the server shuts down gracefully on SIGINT only.
+
 ## Architecture
 - one binary, one process (`rustr serve`), one data directory
 - async runtime: `tokio`, HTTP: `axum` (the git smart HTTP path needs streaming request and response bodies)
