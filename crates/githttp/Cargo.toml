@@ -1,0 +1,16 @@
+[package]
+name = "rustr-githttp"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+async-compression = { version = "0.4.54", features = ["tokio", "gzip"] }
+axum = "0.8.9"
+bytes = "1.12.2"
+futures = "0.3.34"
+kernel = { version = "0.0.0", path = "../kernel", package = "rustr-kernel" }
+serde = { version = "1.0.230", features = ["derive"] }
+tokio = { version = "1.54.2", features = ["process", "io-util", "rt", "macros"] }
+tokio-util = { version = "0.7.20", features = ["io"] }
+tracing = "0.1.44"

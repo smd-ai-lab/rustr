@@ -1,0 +1,20 @@
+[package]
+name = "rustr"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+axum = "0.8.9"
+clap = { version = "4.6.10", features = ["env"] }
+githttp = { version = "0.0.0", path = "../githttp", package = "rustr-githttp" }
+kernel = { version = "0.0.0", path = "../kernel", package = "rustr-kernel" }
+repository = { version = "0.0.0", path = "../repository", package = "rustr-repository" }
+serde_json = "1.0.157"
+tokio = { version = "1.54.2", features = ["rt-multi-thread", "macros", "net", "signal"] }
+tracing = "0.1.44"
+tracing-subscriber = "0.3.23"
+user = { version = "0.0.0", path = "../user", package = "rustr-user" }
+
+[dev-dependencies]
+tempfile = "3.27.0"

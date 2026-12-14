@@ -1,0 +1,12 @@
+# rustr baseline, v0.0.0
+# 2026-12-14T10:19:37Z  Darwin arm64  Apple M4 Max
+# git version 2.50.1 (Apple Git-155)
+# cargo test --release -p rustr --test baseline -- --ignored --nocapture
+rustr 9 runs, median
+idle rss at start        5.0 MB
+cli user add             6.6 ms
+clone empty repository   34.3 ms
+push 1 MB                94.7 ms
+clone 1 MB               71.6 ms
+GET /api/repository      0.2 ms (18 repositories)
+idle rss after workload  10.4 MB

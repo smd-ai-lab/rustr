@@ -8,3 +8,6 @@ Be like caveman, few words, direct, no emphasis
 > ALWAYS mark **PROPOSED** when agent's suggested answers to human's `**TODO**`s, 
 > ALWAYS mark **EXPLAINED** when agent's brought explaination to human's `**EXPLAIN**`s
 
+## Implementation
+
+Never implement a feature without asking in the prompt

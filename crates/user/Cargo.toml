@@ -1,0 +1,13 @@
+[package]
+name = "rustr-user"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+axum = "0.8.9"
+clap = "4.6.10"
+kernel = { version = "0.0.0", path = "../kernel", package = "rustr-kernel" }
+rusqlite = { version = "0.44.0", features = ["bundled"] }
+serde = { version = "1.0.230", features = ["derive"] }
+tokio = { version = "1.54.2", features = ["rt"] }
