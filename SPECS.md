@@ -88,7 +88,9 @@ Git server.
 **Implements:** necessary commands for git client (version?)
 - Transport: git smart HTTP only (`info/refs`, `git-upload-pack`, `git-receive-pack`). SSH (`git@localhost:...` in the README) is out of scope for v0.0.0.
 - Engine: spawn the system `git` (`upload-pack` and `receive-pack` with `--stateless-rpc`), streaming bodies. No pack parsing in Rust.
-- Client and server git version: protocol v2 capable (git 2.26 or later). The exact minimum is checked at startup and reported by `rustr version`.
+- Server git version: 2.32 or later. Below 2.32 the operator's `~/.gitconfig` leaks into the spawned git. The minimum is checked at startup (`rustr serve`) and reported by `rustr version`.
+- Client git: any version works. Protocol v2 (git 2.26 or later) is used when the client has it. Clone of an empty repository picks the repository's default branch with a client 2.31 or later.
+- Run `rustr serve` and the CLI as the same system user. Since git 2.35.2, git refuses repositories owned by another user.
 - Storage: bare repositories under `<data-dir>/repos/<repo id>.git`. The filesystem is the source of truth for refs. The database holds metadata only.
 - Creating a repository runs `git init --bare`. Removing one deletes the directory. A startup check reconciles database rows and directories.
 - Authentication: none in v0.0.0. The server binds to `127.0.0.1` by default and refuses to bind elsewhere unless `--listen` is given explicitly. Tokens come in the next version.
