@@ -20,7 +20,7 @@ git add | commit | push
 
 ## Build, run, test
 
-Needs Rust and `git` 2.26 or later.
+Needs Rust and `git` 2.32 or later. Run `rustr serve` and the CLI as the same system user, git refuses repositories owned by someone else.
 
 ```bash
 cargo build                  # binary: target/debug/rustr
